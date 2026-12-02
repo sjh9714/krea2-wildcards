@@ -6,7 +6,9 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/sjh9714/krea2-wildcards/stargazers"><img src="https://img.shields.io/github/stars/sjh9714/krea2-wildcards?style=flat&color=1f5d4c" alt="stars"></a>
+<a href="https://github.com/sjh9714/krea2-wildcards/releases"><img src="https://img.shields.io/github/v/release/sjh9714/krea2-wildcards?color=1f5d4c" alt="release"></a>
+<a href="https://github.com/sjh9714/krea2-wildcards/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/sjh9714/krea2-wildcards/verify.yml?label=verify&color=1f5d4c" alt="verify"></a>
+<a href="https://github.com/sjh9714/krea2-wildcards/stargazers"><img src="https://img.shields.io/github/stars/sjh9714/krea2-wildcards?color=1f5d4c" alt="stars"></a>
 <a href="https://sjh9714.github.io/krea2-wildcards/"><img src="https://img.shields.io/badge/gallery-browse%20all-1f5d4c" alt="gallery"></a>
 <a href="../../LICENSE"><img src="https://img.shields.io/badge/prompts-MIT-1f5d4c" alt="license"></a>
 </p>
@@ -17,19 +19,19 @@
 
 ## 📋 Einen kopieren
 
-Open the [gallery](https://sjh9714.github.io/krea2-wildcards/), press **copy** under any picture, paste it wherever you generate. Nothing to install, no account, and the search box finds the ones you want.
+Open the [gallery](https://sjh9714.github.io/krea2-wildcards/), press **copy** under any picture, and paste. No install, no account, built-in search.
 
 <a href="https://sjh9714.github.io/krea2-wildcards/"><b>Open the gallery →</b></a>
 
 ## 📥 Oder alle mitnehmen
 
-**[Download all.txt](https://raw.githubusercontent.com/sjh9714/krea2-wildcards/main/wildcards/all.txt)** (114 KB), one prompt per line. Paste any of them into anything.
+| Format | Download |
+| --- | --- |
+| Text | **[all.txt](https://raw.githubusercontent.com/sjh9714/krea2-wildcards/main/wildcards/all.txt)** (114 KB), one per line |
+| Zip | **[wildcard zip](https://github.com/sjh9714/krea2-wildcards/releases/latest/download/krea2-wildcards.zip)**, all categories |
+| ComfyUI | **[Comfy Cloud](https://cloud.comfy.org/?share=78d328f1548e)** · [native](../../workflows/krea2-native-starter.json) · [wildcard](../../workflows/krea2-wildcards-starter.json) |
 
-**[Download the wildcard zip](https://github.com/sjh9714/krea2-wildcards/releases/latest/download/krea2-wildcards.zip)** for all category files in one archive.
-
-**[Open in Comfy Cloud](https://cloud.comfy.org/?share=78d328f1548e)**, or download the [native](../../workflows/krea2-native-starter.json) and [wildcard](../../workflows/krea2-wildcards-starter.json) workflows as JSON or drag-and-drop PNG.
-
-On ComfyUI you can wire it up instead: put [wildcards/](../../wildcards/) in `ComfyUI/wildcards/` and write `__all__` in a prompt. That needs a dynamic prompts node, which ComfyUI does not come with, so install [comfyui-dynamicprompts](https://github.com/adieyal/comfyui-dynamicprompts) first or the underscores end up in your picture.
+On ComfyUI you can wire it up: put [wildcards/](../../wildcards/) in `ComfyUI/wildcards/` and write `__all__` (install [comfyui-dynamicprompts](https://github.com/adieyal/comfyui-dynamicprompts), which ComfyUI does not come with).
 
 ## 🗂 Kategorien
 

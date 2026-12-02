@@ -399,8 +399,12 @@ def render_readme(data: dict, lang: str = "en") -> str:
     site = f"https://{repo_slug.split('/')[0]}.github.io/{repo_slug.split('/')[-1]}/" if "/" in repo_slug else ""
     L.append('<p align="center">')
     if repo_slug:
+        L.append(f'<a href="https://github.com/{repo_slug}/releases">'
+                 f'<img src="https://img.shields.io/github/v/release/{repo_slug}?color=1f5d4c" alt="release"></a>')
+        L.append(f'<a href="https://github.com/{repo_slug}/actions/workflows/verify.yml">'
+                 f'<img src="https://img.shields.io/github/actions/workflow/status/{repo_slug}/verify.yml?label=verify&color=1f5d4c" alt="verify"></a>')
         L.append(f'<a href="https://github.com/{repo_slug}/stargazers">'
-                 f'<img src="https://img.shields.io/github/stars/{repo_slug}?style=flat&color=1f5d4c" alt="stars"></a>')
+                 f'<img src="https://img.shields.io/github/stars/{repo_slug}?color=1f5d4c" alt="stars"></a>')
     if site:
         L.append(f'<a href="{site}">'
                  '<img src="https://img.shields.io/badge/gallery-browse%20all-1f5d4c" alt="gallery"></a>')
@@ -448,31 +452,25 @@ def render_readme(data: dict, lang: str = "en") -> str:
         # syntax, dynamic prompt nodes and which extension to install. Most people
         # who land here are not on ComfyUI and never will be.
         L.append(h2("copy", T["copy_h"]))
-        L.append(f"Open the [gallery]({site}), press **copy** under any picture, paste "
-                 "it wherever you generate. Nothing to install, no account, and the "
-                 "search box finds the ones you want.\n")
+        L.append(f"Open the [gallery]({site}), press **copy** under any picture, and paste. "
+                 "No install, no account, built-in search.\n")
         L.append(f'<a href="{site}"><b>Open the gallery →</b></a>\n')
 
         L.append(h2("all", T["all_h"]))
+        L.append("| Format | Download |")
+        L.append("| --- | --- |")
         if alltxt.exists():
-            L.append(f"**[Download all.txt]({raw}all.txt)** "
-                     f"({round(alltxt.stat().st_size / 1024)} KB), one prompt per line. "
-                     "Paste any of them into anything.\n")
-        L.append(f"**[Download the wildcard zip]({release_zip})** for all category "
-                 "files in one archive.\n")
+            L.append(f"| Text | **[all.txt]({raw}all.txt)** ({round(alltxt.stat().st_size / 1024)} KB), one per line |")
+        L.append(f"| Zip | **[wildcard zip]({release_zip})**, all categories |")
         if lang == "en":
-            L.append("**[Hugging Face](https://huggingface.co/datasets/sjh9714/krea2-wildcards)**: "
-                     f"{len(kept)} JSONL prompt records.\n")
-        L.append("**[Open in Comfy Cloud](https://cloud.comfy.org/?share=78d328f1548e)**, "
-                 f"or download the [native]({repo_link(lang, 'workflows/krea2-native-starter.json')}) and "
-                 f"[wildcard]({repo_link(lang, 'workflows/krea2-wildcards-starter.json')}) workflows as JSON or "
-                 "drag-and-drop PNG.\n")
-        L.append("On ComfyUI you can wire it up instead: put "
+            L.append(f"| JSONL | **[Hugging Face](https://huggingface.co/datasets/sjh9714/krea2-wildcards)**: {len(kept)} JSONL prompt records. |")
+        L.append("| ComfyUI | **[Comfy Cloud](https://cloud.comfy.org/?share=78d328f1548e)** · "
+                 f"[native]({repo_link(lang, 'workflows/krea2-native-starter.json')}) · "
+                 f"[wildcard]({repo_link(lang, 'workflows/krea2-wildcards-starter.json')}) |\n")
+        L.append("On ComfyUI you can wire it up: put "
                  f"[wildcards/]({repo_link(lang, 'wildcards/')}) in `ComfyUI/wildcards/` and write `__all__` "
-                 "in a prompt. That needs a dynamic prompts node, which ComfyUI does not "
-                 "come with, so install "
-                 "[comfyui-dynamicprompts](https://github.com/adieyal/comfyui-dynamicprompts) "
-                 "first or the underscores end up in your picture.\n")
+                 "(install [comfyui-dynamicprompts](https://github.com/adieyal/comfyui-dynamicprompts), "
+                 "which ComfyUI does not come with).\n")
 
     # The catalog used to be printed here in full: 475 entries, 195 KB of README.
     # GitHub lazy-loads a file that size, so every image above a deep anchor
@@ -489,10 +487,8 @@ def render_readme(data: dict, lang: str = "en") -> str:
     gmap = json.loads((HERE / "docs/gallery-map.json").read_text(encoding="utf-8"))
     where = gmap["where"]
     if lang == "en":
-        L.append(f"All **{len(kept)}** entries are in the repository at "
-                 f"[docs/gallery.md]({repo_link(lang, 'docs/gallery.md')}), and on the "
-                 f"[web gallery]({site}) if you would rather scroll one page. "
-                 f"The category links below go straight to the right section.\n")
+        L.append(f"All **{len(kept)}** entries live in [docs/gallery.md]({repo_link(lang, 'docs/gallery.md')}) "
+                 f"and the [web gallery]({site}). Jump straight to a category:\n")
     L.append(" · ".join(
         f"[{c}]({repo_link(lang, f'docs/{where[c]}')}#{c.lower().replace(' ', '-')}) {n}"
         for c, n in by_cat.items() if c in where) + "\n")
@@ -513,10 +509,9 @@ def render_readme(data: dict, lang: str = "en") -> str:
         # were in it, so name those and link what each one does.
         found = sorted(set(m.lower() for m in VOCAB_MD.findall(sample["prompt"])))
         if found:
-            L.append("The gallery highlights the words that recur across this catalog and "
-                     "travel to other subjects. This one carries "
+            L.append("Recurring terms here: "
                      + ", ".join(f"`{m}`" for m in found)
-                     + f". [What each of them does → VOCABULARY.md]({repo_link(lang, 'docs/reference/VOCABULARY.md')})\n")
+                     + f". [VOCABULARY.md →]({repo_link(lang, 'docs/reference/VOCABULARY.md')})\n")
         L.append(f"[**All {len(kept)} in the repo →**]({repo_link(lang, 'docs/gallery.md')})"
                  f" · [**as a web page →**]({site})\n")
 

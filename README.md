@@ -6,7 +6,9 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/sjh9714/krea2-wildcards/stargazers"><img src="https://img.shields.io/github/stars/sjh9714/krea2-wildcards?style=flat&color=1f5d4c" alt="stars"></a>
+<a href="https://github.com/sjh9714/krea2-wildcards/releases"><img src="https://img.shields.io/github/v/release/sjh9714/krea2-wildcards?color=1f5d4c" alt="release"></a>
+<a href="https://github.com/sjh9714/krea2-wildcards/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/sjh9714/krea2-wildcards/verify.yml?label=verify&color=1f5d4c" alt="verify"></a>
+<a href="https://github.com/sjh9714/krea2-wildcards/stargazers"><img src="https://img.shields.io/github/stars/sjh9714/krea2-wildcards?color=1f5d4c" alt="stars"></a>
 <a href="https://sjh9714.github.io/krea2-wildcards/"><img src="https://img.shields.io/badge/gallery-browse%20all-1f5d4c" alt="gallery"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/prompts-MIT-1f5d4c" alt="license"></a>
 </p>
@@ -17,25 +19,24 @@
 
 ## 📋 Copy one
 
-Open the [gallery](https://sjh9714.github.io/krea2-wildcards/), press **copy** under any picture, paste it wherever you generate. Nothing to install, no account, and the search box finds the ones you want.
+Open the [gallery](https://sjh9714.github.io/krea2-wildcards/), press **copy** under any picture, and paste. No install, no account, built-in search.
 
 <a href="https://sjh9714.github.io/krea2-wildcards/"><b>Open the gallery →</b></a>
 
 ## 📥 Or take all 514
 
-**[Download all.txt](https://raw.githubusercontent.com/sjh9714/krea2-wildcards/main/wildcards/all.txt)** (114 KB), one prompt per line. Paste any of them into anything.
+| Format | Download |
+| --- | --- |
+| Text | **[all.txt](https://raw.githubusercontent.com/sjh9714/krea2-wildcards/main/wildcards/all.txt)** (114 KB), one per line |
+| Zip | **[wildcard zip](https://github.com/sjh9714/krea2-wildcards/releases/latest/download/krea2-wildcards.zip)**, all categories |
+| JSONL | **[Hugging Face](https://huggingface.co/datasets/sjh9714/krea2-wildcards)**: 514 JSONL prompt records. |
+| ComfyUI | **[Comfy Cloud](https://cloud.comfy.org/?share=78d328f1548e)** · [native](workflows/krea2-native-starter.json) · [wildcard](workflows/krea2-wildcards-starter.json) |
 
-**[Download the wildcard zip](https://github.com/sjh9714/krea2-wildcards/releases/latest/download/krea2-wildcards.zip)** for all category files in one archive.
-
-**[Hugging Face](https://huggingface.co/datasets/sjh9714/krea2-wildcards)**: 514 JSONL prompt records.
-
-**[Open in Comfy Cloud](https://cloud.comfy.org/?share=78d328f1548e)**, or download the [native](workflows/krea2-native-starter.json) and [wildcard](workflows/krea2-wildcards-starter.json) workflows as JSON or drag-and-drop PNG.
-
-On ComfyUI you can wire it up instead: put [wildcards/](wildcards/) in `ComfyUI/wildcards/` and write `__all__` in a prompt. That needs a dynamic prompts node, which ComfyUI does not come with, so install [comfyui-dynamicprompts](https://github.com/adieyal/comfyui-dynamicprompts) first or the underscores end up in your picture.
+On ComfyUI you can wire it up: put [wildcards/](wildcards/) in `ComfyUI/wildcards/` and write `__all__` (install [comfyui-dynamicprompts](https://github.com/adieyal/comfyui-dynamicprompts), which ComfyUI does not come with).
 
 ## 🗂 Categories
 
-All **514** entries are in the repository at [docs/gallery.md](docs/gallery.md), and on the [web gallery](https://sjh9714.github.io/krea2-wildcards/) if you would rather scroll one page. The category links below go straight to the right section.
+All **514** entries live in [docs/gallery.md](docs/gallery.md) and the [web gallery](https://sjh9714.github.io/krea2-wildcards/). Jump straight to a category:
 
 [photography](docs/gallery-part-1.md#photography) 18 · [typography](docs/gallery-part-1.md#typography) 15 · [product](docs/gallery-part-1.md#product) 22 · [illustration](docs/gallery-part-1.md#illustration) 18 · [reference-sheet](docs/gallery-part-1.md#reference-sheet) 1 · [isometric-3d](docs/gallery-part-1.md#isometric-3d) 10 · [editing](docs/gallery-part-1.md#editing) 5 · [portrait](docs/gallery-part-1.md#portrait) 8 · [infographic](docs/gallery-part-1.md#infographic) 8 · [collectible](docs/gallery-part-1.md#collectible) 5 · [stationery](docs/gallery-part-1.md#stationery) 6 · [food](docs/gallery-part-1.md#food) 9 · [interior](docs/gallery-part-1.md#interior) 15 · [pattern](docs/gallery-part-1.md#pattern) 8 · [brand-mark](docs/gallery-part-1.md#brand-mark) 7 · [miniature](docs/gallery-part-1.md#miniature) 8 · [coloring-page](docs/gallery-part-1.md#coloring-page) 6 · [ui](docs/gallery-part-1.md#ui) 1 · [stringcount](docs/gallery-part-1.md#stringcount) 8 · [animal](docs/gallery-part-1.md#animal) 10 · [landscape](docs/gallery-part-2.md#landscape) 10 · [fashion](docs/gallery-part-2.md#fashion) 30 · [automotive](docs/gallery-part-2.md#automotive) 7 · [exterior](docs/gallery-part-2.md#exterior) 8 · [abstract](docs/gallery-part-2.md#abstract) 7 · [objectcount](docs/gallery-part-2.md#objectcount) 7 · [monogram](docs/gallery-part-2.md#monogram) 2 · [poster](docs/gallery-part-2.md#poster) 9 · [still-life](docs/gallery-part-2.md#still-life) 8 · [macro-nature](docs/gallery-part-2.md#macro-nature) 8 · [street](docs/gallery-part-2.md#street) 8 · [night](docs/gallery-part-2.md#night) 7 · [respecify](docs/gallery-part-2.md#respecify) 2 · [hangul](docs/gallery-part-2.md#hangul) 4 · [sport](docs/gallery-part-2.md#sport) 6 · [scifi](docs/gallery-part-2.md#scifi) 8 · [underwater](docs/gallery-part-2.md#underwater) 8 · [aerial](docs/gallery-part-2.md#aerial) 3 · [period](docs/gallery-part-2.md#period) 8 · [jewellery](docs/gallery-part-2.md#jewellery) 8 · [fantasy](docs/gallery-part-2.md#fantasy) 9 · [comic](docs/gallery-part-2.md#comic) 7 · [childrens-book](docs/gallery-part-2.md#childrens-book) 8 · [technical-drawing](docs/gallery-part-2.md#technical-drawing) 8 · [vehicle](docs/gallery-part-2.md#vehicle) 10 · [weather](docs/gallery-part-3.md#weather) 8 · [glass](docs/gallery-part-3.md#glass) 8 · [material](docs/gallery-part-3.md#material) 5 · [crowd](docs/gallery-part-3.md#crowd) 8 · [weave](docs/gallery-part-3.md#weave) 7 · [tattoo](docs/gallery-part-3.md#tattoo) 7 · [pixel-art](docs/gallery-part-3.md#pixel-art) 7 · [anatomy](docs/gallery-part-3.md#anatomy) 8 · [sculpture](docs/gallery-part-3.md#sculpture) 8 · [plant](docs/gallery-part-3.md#plant) 10 · [tool](docs/gallery-part-3.md#tool) 8 · [knolling](docs/gallery-part-3.md#knolling) 5 · [silhouette](docs/gallery-part-3.md#silhouette) 7 · [mirror](docs/gallery-part-3.md#mirror) 7 · [mineral](docs/gallery-part-3.md#mineral) 8 · [seasonal](docs/gallery-part-3.md#seasonal) 8 · [packaging](docs/gallery-part-3.md#packaging) 4 · [architecture](docs/gallery-part-3.md#architecture) 3
 
@@ -49,7 +50,7 @@ A ceramicist in her studio at golden hour, hands wet with slip, throwing a bowl 
 
 `seed: 1913817765`
 
-The gallery highlights the words that recur across this catalog and travel to other subjects. This one carries `85mm`, `muted`, `palette`, `shallow depth of field`. [What each of them does → VOCABULARY.md](docs/reference/VOCABULARY.md)
+Recurring terms here: `85mm`, `muted`, `palette`, `shallow depth of field`. [VOCABULARY.md →](docs/reference/VOCABULARY.md)
 
 [**All 514 in the repo →**](docs/gallery.md) · [**as a web page →**](https://sjh9714.github.io/krea2-wildcards/)
 
